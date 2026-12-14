@@ -7,52 +7,63 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap">
 <style>
-:root{--bg:#f5f6f8;--surface:#fff;--sunk:#eceef2;--line:#d9dce3;--fg:#1b1f27;--muted:#5d6472;--accent:#a3201c;--accent-ink:#fff;
---bad:#b42318;--bad-bg:#fde8e6;--warn:#a15c00;--warn-bg:#fff1d6;--ok:#1f7a3d;--ok-bg:#e3f4e8;--info:#1d4f91;--info-bg:#e3ecf8;--idle:#5d6472;--idle-bg:#eceef2;
---f-ui:"Be Vietnam Pro",system-ui,"Segoe UI",Roboto,sans-serif;--f-mono:"IBM Plex Mono",ui-monospace,Menlo,Consolas,monospace;--r:6px}
-@media (prefers-color-scheme:dark){:root{--bg:#14161b;--surface:#1c1f26;--sunk:#23272f;--line:#323743;--fg:#e8eaee;--muted:#a2a9b6;--accent:#e2655d;--accent-ink:#1a0c0b;
---bad:#ff8a80;--bad-bg:#3d1d1b;--warn:#f2b866;--warn-bg:#3a2a12;--ok:#7fd49a;--ok-bg:#16301f;--info:#8fb6ec;--info-bg:#172840;--idle:#a2a9b6;--idle-bg:#262a33;color-scheme:dark}}
+:root{--do:#A3161C;--do-dam:#7E0F15;--do-nhat:#FBEAEA;--vang:#F2C230;--trang:#FFFFFF;--nen:#FFF7F5;--line:#E8C9C6;--fg:#1E1918;--muted:#6B5D5A;
+--f-ui:"Be Vietnam Pro",system-ui,"Segoe UI",Roboto,sans-serif;--f-mono:"IBM Plex Mono",ui-monospace,Menlo,Consolas,monospace;--r:8px;color-scheme:light}
 *{box-sizing:border-box}[hidden]{display:none!important}
-body{margin:0;background:var(--bg);color:var(--fg);font-family:var(--f-ui);font-size:14px;line-height:1.5}
+body{margin:0;color:var(--fg);font-family:var(--f-ui);font-size:14px;line-height:1.5;
+ background:var(--nen) repeating-linear-gradient(135deg,rgba(163,22,28,.035) 0 22px,transparent 22px 44px)}
 .wrap{max-width:1240px;margin:0 auto;padding:0 16px}
-header{background:var(--surface);border-bottom:3px solid var(--accent)}
-header .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;align-items:center;justify-content:space-between;padding-block:14px}
-.org{display:flex;gap:12px;align-items:center}.star{color:var(--accent);font-size:26px}
-.org small{display:block;color:var(--muted);font-size:12px;text-transform:uppercase;letter-spacing:.04em}
-h1{font-size:19px;margin:0}h2{font-size:16px;margin:0}h3{font-size:14px;margin:0}
+header{background:linear-gradient(180deg,var(--do) 0%,var(--do-dam) 100%);color:#fff;border-bottom:4px solid var(--vang)}
+header .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;align-items:center;justify-content:space-between;padding-block:18px}
+.org{display:flex;gap:14px;align-items:center}.star{color:var(--vang);font-size:34px;line-height:1}
+.org small{display:block;color:#FFE7A8;font-size:12px;text-transform:uppercase;letter-spacing:.06em;font-weight:600}
+h1{font-size:21px;margin:0;color:#fff}h2{font-size:15px;margin:0}h3{font-size:14px;margin:0}
+#cn{background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.35);color:#fff;padding:5px 12px;border-radius:999px;font-size:13px}
 .muted{color:var(--muted)}.mono{font-family:var(--f-mono);font-variant-numeric:tabular-nums}
-main{padding-block:18px 40px;display:grid;gap:18px}
-.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
-.tile{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:12px 14px;text-align:left;cursor:pointer;font:inherit;color:inherit}
-.tile b{display:block;font-size:26px;font-family:var(--f-mono)}.tile span{color:var(--muted);font-size:12.5px}
-.tile.bad b{color:var(--bad)}.tile.warn b{color:var(--warn)}.tile.ok b{color:var(--ok)}.tile.info b{color:var(--info)}
-.panel{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:14px;display:grid;gap:10px}
-.panel-h{display:flex;flex-wrap:wrap;gap:8px;justify-content:space-between;align-items:baseline}
-.tbl{overflow-x:auto;border:1px solid var(--line);border-radius:var(--r)}
+main.wrap{padding-top:22px;padding-bottom:40px;display:grid;gap:20px}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px}
+.tile{border:0;border-radius:var(--r);padding:14px 16px;text-align:left;cursor:pointer;font:inherit;color:#fff;box-shadow:0 2px 6px rgba(80,10,10,.15);transition:transform .12s,box-shadow .12s;position:relative;overflow:hidden}
+.tile:hover{transform:translateY(-2px);box-shadow:0 6px 14px rgba(80,10,10,.22)}
+.tile::after{content:"";position:absolute;right:-18px;top:-18px;width:70px;height:70px;border-radius:50%;background:rgba(255,255,255,.12)}
+.tile b{display:block;font-size:30px;font-family:var(--f-mono);line-height:1.15}.tile span{font-size:13px;font-weight:500;opacity:.95}
+.tile.t-tong{background:linear-gradient(135deg,#7E0F15,#A3161C)}.tile.t-tong b{color:var(--vang)}
+.tile.t-ht{background:linear-gradient(135deg,#166534,#22A15A)}
+.tile.t-qua{background:linear-gradient(135deg,#B91C1C,#EF4444)}
+.tile.t-sap{background:linear-gradient(135deg,#B45309,#F59E0B)}
+.tile.t-trong{background:linear-gradient(135deg,#1E40AF,#3B82F6)}
+.tile.t-kh{background:linear-gradient(135deg,#475569,#7C8796)}
+.panel{background:var(--trang);border:1px solid var(--line);border-radius:var(--r);overflow:hidden;box-shadow:0 1px 3px rgba(80,10,10,.08)}
+.panel-h{display:flex;flex-wrap:wrap;gap:8px;justify-content:space-between;align-items:center;background:var(--do);color:#fff;padding:10px 14px;border-bottom:3px solid var(--vang)}
+.panel-h .muted{color:#FFE7A8!important}
+.panel-b{padding:14px;display:grid;gap:12px}
+.tbl{overflow-x:auto;border:1px solid var(--line);border-radius:6px}
 table{border-collapse:collapse;width:100%;min-width:640px}
-th,td{padding:7px 10px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
-th{background:var(--sunk);font-size:12.5px;font-weight:600;position:sticky;top:0}
+th,td{padding:8px 10px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+th{background:var(--do-dam);color:#fff;font-size:12.5px;font-weight:600;position:sticky;top:0}
+tbody tr:nth-child(even){background:var(--do-nhat)}tbody tr:hover{background:#FFE4B8}
 td.num,th.num{text-align:right;font-family:var(--f-mono)}
-tbody tr:hover{background:var(--sunk)}
-.pill{display:inline-block;padding:1px 8px;border-radius:999px;font-size:12px;white-space:nowrap;background:var(--idle-bg);color:var(--idle)}
-.pill.bad{background:var(--bad-bg);color:var(--bad)}.pill.warn{background:var(--warn-bg);color:var(--warn)}.pill.ok{background:var(--ok-bg);color:var(--ok)}.pill.info{background:var(--info-bg);color:var(--info)}
+.pill{display:inline-block;padding:2px 9px;border-radius:999px;font-size:12px;font-weight:600;white-space:nowrap;background:#E2E8F0;color:#334155}
+.pill.bad{background:#FEE2E2;color:#B91C1C}.pill.warn{background:#FEF3C7;color:#92400E}.pill.ok{background:#DCFCE7;color:#166534}.pill.info{background:#DBEAFE;color:#1E40AF}
 .filters{display:flex;flex-wrap:wrap;gap:10px;align-items:end}
-.filters label{display:grid;gap:3px;font-size:12px;color:var(--muted)}
-input,select,button{font:inherit;color:inherit;background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:6px 9px}
-button{cursor:pointer}button.lk{border:0;background:none;padding:0;color:var(--info);text-decoration:underline;font-family:var(--f-mono)}
-.code{font-family:var(--f-mono);font-size:12.5px;white-space:nowrap}
+.filters label{display:grid;gap:3px;font-size:12px;color:var(--muted);font-weight:500}
+input,select,button{font:inherit;color:inherit;background:#fff;border:1px solid var(--line);border-radius:6px;padding:6px 9px}
+input:focus,select:focus{outline:2px solid var(--do);outline-offset:0}
+button{cursor:pointer}#bo{background:var(--do);color:#fff;border-color:var(--do);font-weight:600}
+button.lk{border:0;background:none;padding:0;color:var(--do);font-weight:600;text-decoration:underline;font-family:var(--f-mono)}
+.code{font-family:var(--f-mono);font-size:12.5px;white-space:nowrap;color:var(--do-dam);font-weight:500}
 .nd{min-width:320px;max-width:560px}.sub{font-size:12px;color:var(--muted)}
-.bar{height:6px;background:var(--sunk);border-radius:3px;overflow:hidden;min-width:70px}.bar i{display:block;height:100%;background:var(--ok)}
-footer{font-size:12px;color:var(--muted);padding-bottom:30px}
+.bar{height:7px;background:#F1D9D7;border-radius:4px;overflow:hidden;min-width:70px}.bar i{display:block;height:100%;background:linear-gradient(90deg,#16A34A,#22C55E)}
+footer{font-size:12px;color:#fff;background:var(--do-dam);border-top:4px solid var(--vang);margin-top:8px}
+footer .wrap{padding-block:14px}
 </style></head><body>
 <header><div class="wrap"><div class="org"><span class="star" aria-hidden="true">★</span><div><small>Đảng ủy xã Hướng Phùng · Văn phòng</small><h1>Tình hình thực hiện nhiệm vụ cấp ủy giao</h1></div></div>
 <div class="muted" id="cn"></div></div></header>
 <main class="wrap">
   <div class="tiles" id="tiles"></div>
-  <div class="panel"><div class="panel-h"><h2>Theo đơn vị chủ trì</h2><span class="muted" style="font-size:12px">Bấm vào số để xem danh sách</span></div><div class="tbl"><table id="t-dv"></table></div></div>
+  <div class="panel"><div class="panel-h"><h2>Theo đơn vị chủ trì</h2><span class="muted" style="font-size:12px">Bấm vào số để xem danh sách</span></div><div class="panel-b"><div class="tbl"><table id="t-dv"></table></div></div></div>
   <div class="panel" id="ds">
     <div class="panel-h"><h2>Danh sách nhiệm vụ</h2><span class="muted" id="dem" style="font-size:12.5px"></span></div>
-    <div class="filters">
+    <div class="panel-b"><div class="filters">
       <label style="flex:1 1 220px">Tìm<input id="q" type="search" placeholder="Mã, nội dung, số văn bản…"></label>
       <label>Đơn vị chủ trì<select id="f-dv"></select></label>
       <label>Tình trạng<select id="f-tt"><option value="">Tất cả</option><option value="qua">Quá hạn</option><option value="sap">Đến hạn trong 7 ngày</option><option value="trong">Trong hạn</option><option value="kh">Chưa có hạn cụ thể</option><option value="ht">Đã hoàn thành</option></select></label>
@@ -60,10 +71,9 @@ footer{font-size:12px;color:var(--muted);padding-bottom:30px}
       <label>Văn bản giao<select id="f-vb"><option value="">Tất cả</option></select></label>
       <button id="bo">Bỏ lọc</button>
     </div>
-    <div class="tbl"><table id="t-nv"></table></div>
+    <div class="tbl"><table id="t-nv"></table></div></div>
   </div>
-  <footer>Bản công khai rút gọn: gồm nội dung nhiệm vụ, văn bản và cấp giao, đơn vị chủ trì, thời hạn, tình trạng; không gồm kết quả chi tiết, tài liệu minh chứng và các nhiệm vụ thuộc văn bản mật. Tình trạng theo ghi nhận của Văn phòng Đảng ủy xã tại ngày cập nhật.</footer>
-</main>
+  </main><footer><div class="wrap">Bản công khai rút gọn: gồm nội dung nhiệm vụ, văn bản và cấp giao, đơn vị chủ trì, thời hạn, tình trạng; không gồm kết quả chi tiết, tài liệu minh chứng và các nhiệm vụ thuộc văn bản mật. Tình trạng theo ghi nhận của Văn phòng Đảng ủy xã tại ngày cập nhật.</div></footer>
 <script>
 (() => {
 "use strict";
@@ -88,7 +98,7 @@ const NV = D.nv.map(t => ({ ...t, s: tinh(t), dv: nhomDV(t) }));
 $("cn").textContent = "Số liệu cập nhật ngày " + vn(D.capNhat);
 const F = { q: "", dv: "", tt: "", cap: "", vb: "" };
 const dem = (ds, k) => ds.filter(t => t.s.k === k).length;
-const TL = [["", "Tổng số nhiệm vụ", ""], ["ht", "Đã hoàn thành", "ok"], ["qua", "Quá hạn", "bad"], ["sap", "Đến hạn trong 7 ngày", "warn"], ["trong", "Đang thực hiện trong hạn", "info"], ["kh", "Chưa có hạn cụ thể", ""]];
+const TL = [["", "Tổng số nhiệm vụ", "t-tong"], ["ht", "Đã hoàn thành", "t-ht"], ["qua", "Quá hạn", "t-qua"], ["sap", "Đến hạn trong 7 ngày", "t-sap"], ["trong", "Đang thực hiện trong hạn", "t-trong"], ["kh", "Chưa có hạn cụ thể", "t-kh"]];
 $("tiles").innerHTML = TL.map(([k, l, c]) => `<button class="tile ${c}" data-tt="${k}"><b>${k ? dem(NV, k) : NV.length}</b><span>${l}</span></button>`).join("");
 $("tiles").addEventListener("click", e => { const b = e.target.closest("[data-tt]"); if (!b) return; Object.assign(F, { q: "", dv: "", cap: "", vb: "", tt: b.dataset.tt }); dongBo(); veDS(); $("ds").scrollIntoView({ behavior: "smooth" }); });
 const dvs = [...new Set(NV.map(t => t.dv))].sort((a, b) => NV.filter(t => t.dv === b).length - NV.filter(t => t.dv === a).length);
